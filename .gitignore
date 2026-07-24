@@ -2,3 +2,8 @@
 /.env.example
 /chroma_db
 /myvenv
+/venv
+.early.coverage
+/Dockerfile
+/.dockerignore
+__pycache__/
