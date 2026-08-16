@@ -4,7 +4,4 @@
 /myvenv
 /venv
 .early.coverage
-/Dockerfile
-/.dockerignore
 __pycache__/
-/.platform

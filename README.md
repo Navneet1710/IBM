@@ -3,8 +3,9 @@
 > **An AI-powered multilingual document study assistant that transforms academic documents into personalized learning material with summaries, quizzes, document Q&A, and translations into 16+ Indian languages.**
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue?style=for-the-badge&logo=python)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.46-red?style=for-the-badge&logo=streamlit)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.60-red?style=for-the-badge&logo=streamlit)
 ![Groq](https://img.shields.io/badge/Groq-LLM-black?style=for-the-badge)
+![Gemini](https://img.shields.io/badge/Google-Gemini%20Embeddings-4285F4?style=for-the-badge&logo=google)
 ![Azure AI Translator](https://img.shields.io/badge/Azure-AI%20Translator-0078D4?style=for-the-badge&logo=microsoftazure)
 ![LangChain](https://img.shields.io/badge/LangChain-Framework-green?style=for-the-badge)
 ![ChromaDB](https://img.shields.io/badge/ChromaDB-VectorDB-orange?style=for-the-badge)
@@ -148,6 +149,7 @@ Designed to run on:
 | Frontend | Streamlit |
 | Backend | Python |
 | LLM | Groq (openai/gpt-oss-120b) |
+| Embeddings | Google Gemini (gemini-embedding-001) |
 | Translation | Azure AI Translator |
 | RAG Framework | LangChain |
 | Vector Database | ChromaDB |
@@ -280,12 +282,16 @@ and add:
 ```env
 GROQ_API_KEY=your_groq_api_key
 
+GEMINI_API_KEY=your_gemini_api_key
+
 AZURE_TRANSLATOR_KEY=your_azure_key
 
 AZURE_TRANSLATOR_REGION=centralindia
 
 AZURE_TRANSLATOR_ENDPOINT=https://api.cognitive.microsofttranslator.com/
 ```
+
+> `GROQ_API_KEY` and `GEMINI_API_KEY` are **required** — the app uses Groq for summaries/quizzes/Q&A and Gemini for document embeddings (RAG). The Azure variables are optional; without them, translation falls back to placeholder text instead of failing.
 
 ---
 
@@ -302,6 +308,20 @@ AZURE_TRANSLATOR_ENDPOINT=https://api.cognitive.microsofttranslator.com/
 ```
 GROQ_API_KEY
 ```
+
+---
+
+### Gemini API
+
+1. Go to [Google AI Studio](https://aistudio.google.com/) and create an API key
+
+2. Copy the key into
+
+```
+GEMINI_API_KEY
+```
+
+This key is required — it's used to generate embeddings for uploaded documents so the app can answer questions about them (RAG).
 
 ---
 
@@ -396,10 +416,11 @@ The application has been designed for deployment on AWS Elastic Beanstalk Free T
 
 3. Configure the required Environment Properties:
 
-- GROQ_API_KEY
-- AZURE_TRANSLATOR_KEY
-- AZURE_TRANSLATOR_REGION
-- AZURE_TRANSLATOR_ENDPOINT
+- GROQ_API_KEY (required)
+- GEMINI_API_KEY (required)
+- AZURE_TRANSLATOR_KEY (optional)
+- AZURE_TRANSLATOR_REGION (optional)
+- AZURE_TRANSLATOR_ENDPOINT (optional)
 
 4. Upload the ZIP archive using **Upload and Deploy**.
 
@@ -470,6 +491,7 @@ Core dependencies include:
 - LangChain Text Splitters
 - ChromaDB
 - Groq
+- Google Gemini (google-genai) — document embeddings
 - Azure AI Translator
 - PyPDF
 - python-docx
@@ -776,6 +798,18 @@ GROQ_API_KEY
 ```
 
 is valid.
+
+---
+
+## Embedding / Document Q&A Error
+
+Verify
+
+```
+GEMINI_API_KEY
+```
+
+is set and valid. This key is required for every document upload — without it, embeddings can't be generated and Q&A will fail.
 
 ---
 
